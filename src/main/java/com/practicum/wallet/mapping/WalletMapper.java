@@ -13,4 +13,5 @@ public interface WalletMapper {
 
     @Mapping(target = "id", ignore = true)
     WalletEntity toEntity(WalletCreateDto dto);
+
 }

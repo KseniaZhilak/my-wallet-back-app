@@ -14,6 +14,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -30,11 +31,13 @@ class WalletServiceImplTest {
     @InjectMocks
     private WalletServiceImpl service;
 
+    private static final UUID WALLET_ID = UUID.randomUUID();
+
     @Test
     void createWalletTest_success() {
         WalletCreateDto walletCreateDto = new WalletCreateDto(1000L);
-        WalletEntity entity = new WalletEntity(1L, 1000L);
-        WalletDto dto = new WalletDto(1L, 1000L);
+        WalletEntity entity = new WalletEntity(WALLET_ID, 1000L);
+        WalletDto dto = new WalletDto(WALLET_ID, 1000L);
 
         when(walletMapper.toEntity(walletCreateDto)).thenReturn(entity);
         when(walletRepository.save(entity)).thenReturn(entity);
@@ -48,13 +51,13 @@ class WalletServiceImplTest {
 
     @Test
     void walletById_found() {
-        WalletEntity entity = new WalletEntity(1L, 1000L);
-        WalletDto dto = new WalletDto(1L, 1000L);
+        WalletEntity entity = new WalletEntity(WALLET_ID, 1000L);
+        WalletDto dto = new WalletDto(WALLET_ID, 1000L);
 
-        when(walletRepository.findById(1L)).thenReturn(Optional.of(entity));
+        when(walletRepository.findById(WALLET_ID)).thenReturn(Optional.of(entity));
         when(walletMapper.toDto(entity)).thenReturn(dto);
 
-        WalletDto walletDto = service.walletById(1L);
+        WalletDto walletDto = service.walletById(WALLET_ID);
 
         assertAll(
                 () -> assertEquals(dto.getBalance(), walletDto.getBalance()),
@@ -64,9 +67,9 @@ class WalletServiceImplTest {
 
     @Test
     void walletById_not_found() {
-        when(walletRepository.findById(1L)).thenReturn(Optional.empty());
+        when(walletRepository.findById(WALLET_ID)).thenReturn(Optional.empty());
 
-        assertThrows(NotFoundException.class, () -> service.walletById(1L));
+        assertThrows(NotFoundException.class, () -> service.walletById(WALLET_ID));
 
         verifyNoInteractions(walletMapper);
     }
