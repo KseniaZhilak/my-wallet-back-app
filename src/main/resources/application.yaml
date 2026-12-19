@@ -1,17 +1,22 @@
 spring:
+  config:
+    import: optional:file:.env[.properties]
   application:
     name: my-wallet-back-app
   datasource:
-    url: jdbc:postgresql://localhost:5432/wallet_data
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/${POSTGRES_DB:wallet_data}
     driver-class-name: org.postgresql.Driver
-    username: admin
-    password: example
+    username: ${POSTGRES_USER:admin}
+    password: ${POSTGRES_PASSWORD:example}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT:30000}
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
   jpa:
-      hibernate:
-        ddl-auto: validate
-      show-sql: true
+    hibernate:
+      ddl-auto: validate
+    show-sql: ${SHOW_SQL:false}
   sql:
-      init:
-        mode: never
+    init:
+      mode: never
