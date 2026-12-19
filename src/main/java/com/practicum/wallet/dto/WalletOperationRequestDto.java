@@ -2,6 +2,7 @@ package com.practicum.wallet.dto;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.practicum.wallet.model.OperationType;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
@@ -26,5 +27,6 @@ public class WalletOperationRequestDto {
 
     @NotNull
     @Positive
+    @Max(value = 1_000_000_000, message = "Сумма операции не может превышать 1 000 000 000")
     Long amount;
 }
